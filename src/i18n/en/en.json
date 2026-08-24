@@ -1,0 +1,14 @@
+{
+    "DEFAULT": "Default",
+    "INCORRECT_PASSWORD": "Incorrect Password",
+    "INVALID_EMAIL": "Invalid Email",
+    "BLOCKED": "You have been blocked, kindly contact admin.",
+    "TOKEN_GENERATE_ERROR": "Error generating token.",
+    "INVALID_OTP": "Invalid OTP entered.",
+    "OTP_EXPIRED": "OTP is expired.",
+    "EMAIL_EXISTS": "Email already exists.",
+    "UNAUTHORIZED_ACCESS": "You are not authorized to access this resource.",
+    "BAD_TOKEN": "Your login session has been expired.",
+    "USER_NOT_FOUND": "User doesnot exists.",
+    "CONTACT_NOT_FOUND": "Contact doesnot exists."
+}

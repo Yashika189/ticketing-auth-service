@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package clearlink.user;
+
+service UserService {
+    rpc verifyToken(authToken) returns (userData) {}
+}
+
+message authToken {
+    string token = 1;
+}
+
+message userData {
+    string data = 1;
+}

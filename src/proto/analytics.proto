@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package clearlink.analytics;
+
+service AnalyticsService {
+  rpc RecordEvent(RecordEventRequest) returns (RecordEventResponse);
+}
+
+message RecordEventRequest {
+  string event_name = 1;
+  string actor_id = 2;
+  map<string, string> properties = 3;
+}
+
+message RecordEventResponse {
+  bool success = 1;
+  string event_id = 2;
+  string message = 3;
+}

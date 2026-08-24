@@ -1,0 +1,103 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/auth/api/v1": {
+      "get": {
+        "operationId": "AppController_getHello",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "App"
+        ]
+      }
+    },
+    "/auth/api/v1/auth/device-token": {
+      "put": {
+        "operationId": "AuthController_updateDeviceTokenAxios",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDeviceTokenAxiosDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "basic": []
+          }
+        ],
+        "summary": "Update user device token API (HTTP/axios variant of the updateDeviceToken RPC)",
+        "tags": [
+          "Auth"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Ticketing Auth APIs",
+    "description": "APIs Documentation for Ticketing Auth App.",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Ticketing_App_Auth_APIs",
+      "description": "APIs for Auth."
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "basic": {
+        "type": "http",
+        "scheme": "basic"
+      },
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "UpdateDeviceTokenAxiosDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "User id"
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "Device id"
+          },
+          "deviceToken": {
+            "type": "string",
+            "description": "Push notification device token (FCM/APNS)"
+          },
+          "userType": {
+            "type": "string",
+            "description": "User type"
+          }
+        },
+        "required": [
+          "userId",
+          "deviceId",
+          "deviceToken"
+        ]
+      }
+    }
+  }
+}
